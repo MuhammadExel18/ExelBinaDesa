@@ -53,7 +53,12 @@
             
             @if($pengaduan->lampiran_bukti)
             <dt class="col-sm-4">Lampiran Bukti</dt>
-            <dd class="col-sm-8">{{ $pengaduan->lampiran_bukti }}</dd>
+            <dd class="col-sm-8">
+                <a href="{{ asset('lampiran_bukti/' . $pengaduan->lampiran_bukti) }}" target="_blank" class="btn btn-sm btn-primary">
+                    <i class="fas fa-download"></i> Download File
+                </a>
+                <span class="ml-2">{{ $pengaduan->lampiran_bukti }}</span>
+            </dd>
             @endif
             
             <dt class="col-sm-4">Dibuat</dt>

@@ -13,7 +13,7 @@
     <div class="card-header">
         <h3 class="card-title">Form Edit Pengaduan</h3>
     </div>
-    <form action="{{ route('pengaduan.update', $pengaduan->pengaduan_id) }}" method="POST">
+    <form action="{{ route('pengaduan.update', $pengaduan->pengaduan_id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
         <div class="card-body">
@@ -80,11 +80,24 @@
             </div>
             <div class="form-group">
                 <label for="lampiran_bukti">Lampiran Bukti</label>
-                <input type="text" class="form-control @error('lampiran_bukti') is-invalid @enderror" id="lampiran_bukti" name="lampiran_bukti" 
-                    value="{{ old('lampiran_bukti', $pengaduan->lampiran_bukti) }}" placeholder="URL atau path lampiran bukti">
-                @error('lampiran_bukti')
-                    <span class="invalid-feedback">{{ $message }}</span>
-                @enderror
+                @if($pengaduan->lampiran_bukti)
+                <div class="mb-2">
+                    <p>File saat ini: 
+                        <a href="{{ asset('lampiran_bukti/' . $pengaduan->lampiran_bukti) }}" target="_blank" class="btn btn-sm btn-info">
+                            <i class="fas fa-download"></i> {{ $pengaduan->lampiran_bukti }}
+                        </a>
+                    </p>
+                </div>
+                @endif
+                <div class="custom-file">
+                    <input type="file" class="custom-file-input @error('lampiran_bukti') is-invalid @enderror" 
+                        id="lampiran_bukti" name="lampiran_bukti" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                    <label class="custom-file-label" for="lampiran_bukti">Pilih file baru (kosongkan jika tidak ingin mengubah)...</label>
+                    @error('lampiran_bukti')
+                        <span class="invalid-feedback d-block">{{ $message }}</span>
+                    @enderror
+                    <small class="form-text text-muted">Format yang diperbolehkan: JPG, PNG, PDF, DOC, DOCX (Maks. 5 MB)</small>
+                </div>
             </div>
         </div>
         <div class="card-footer">
@@ -94,3 +107,13 @@
     </form>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    // Update custom file label
+    document.querySelector('#lampiran_bukti').addEventListener('change', function(e) {
+        var fileName = e.target.files[0] ? e.target.files[0].name : 'Pilih file baru (kosongkan jika tidak ingin mengubah)...';
+        e.target.nextElementSibling.textContent = fileName;
+    });
+</script>
+@endpush

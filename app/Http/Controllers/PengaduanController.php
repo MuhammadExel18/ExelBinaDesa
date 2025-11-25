@@ -43,7 +43,7 @@ class PengaduanController extends Controller
             'judul' => 'required|string|max:255',
             'deskripsi' => 'required|string',
             'status' => 'required|in:Baru,Proses,Selesai,Ditolak',
-            'lampiran_bukti' => 'nullable|string|max:255',
+            'lampiran_bukti' => 'nullable|file|mimes:jpg,jpeg,png,pdf,doc,docx|max:5120',
         ], [
             'warga_id.required' => 'Warga wajib dipilih.',
             'warga_id.exists' => 'Warga tidak ditemukan.',
@@ -53,6 +53,9 @@ class PengaduanController extends Controller
             'deskripsi.required' => 'Deskripsi wajib diisi.',
             'status.required' => 'Status wajib dipilih.',
             'status.in' => 'Status tidak valid.',
+            'lampiran_bukti.file' => 'Lampiran bukti harus berupa file.',
+            'lampiran_bukti.mimes' => 'Format file yang diperbolehkan: jpg, jpeg, png, pdf, doc, docx.',
+            'lampiran_bukti.max' => 'Ukuran file maksimal 5 MB.',
         ]);
 
         if ($validator->fails()) {
@@ -64,8 +67,16 @@ class PengaduanController extends Controller
         try {
             $nomorTiket = 'TKT-' . date('Ymd') . '-' . strtoupper(Str::random(6));
             
-            $data = $request->all();
+            $data = $request->except(['lampiran_bukti']);
             $data['nomor_tiket'] = $nomorTiket;
+            
+            // Handle file upload
+            if ($request->hasFile('lampiran_bukti')) {
+                $file = $request->file('lampiran_bukti');
+                $fileName = time() . '_' . Str::random(10) . '.' . $file->getClientOriginalExtension();
+                $file->move(public_path('lampiran_bukti'), $fileName);
+                $data['lampiran_bukti'] = $fileName;
+            }
             
             Pengaduan::create($data);
             return redirect()->route('pengaduan.index')
@@ -110,7 +121,7 @@ class PengaduanController extends Controller
             'judul' => 'required|string|max:255',
             'deskripsi' => 'required|string',
             'status' => 'required|in:Baru,Proses,Selesai,Ditolak',
-            'lampiran_bukti' => 'nullable|string|max:255',
+            'lampiran_bukti' => 'nullable|file|mimes:jpg,jpeg,png,pdf,doc,docx|max:5120',
         ], [
             'warga_id.required' => 'Warga wajib dipilih.',
             'warga_id.exists' => 'Warga tidak ditemukan.',
@@ -120,6 +131,9 @@ class PengaduanController extends Controller
             'deskripsi.required' => 'Deskripsi wajib diisi.',
             'status.required' => 'Status wajib dipilih.',
             'status.in' => 'Status tidak valid.',
+            'lampiran_bukti.file' => 'Lampiran bukti harus berupa file.',
+            'lampiran_bukti.mimes' => 'Format file yang diperbolehkan: jpg, jpeg, png, pdf, doc, docx.',
+            'lampiran_bukti.max' => 'Ukuran file maksimal 5 MB.',
         ]);
 
         if ($validator->fails()) {
@@ -129,7 +143,22 @@ class PengaduanController extends Controller
         }
 
         try {
-            $pengaduan->update($request->all());
+            $data = $request->except(['lampiran_bukti']);
+            
+            // Handle file upload
+            if ($request->hasFile('lampiran_bukti')) {
+                // Hapus file lama jika ada
+                if ($pengaduan->lampiran_bukti && file_exists(public_path('lampiran_bukti/' . $pengaduan->lampiran_bukti))) {
+                    unlink(public_path('lampiran_bukti/' . $pengaduan->lampiran_bukti));
+                }
+                
+                $file = $request->file('lampiran_bukti');
+                $fileName = time() . '_' . Str::random(10) . '.' . $file->getClientOriginalExtension();
+                $file->move(public_path('lampiran_bukti'), $fileName);
+                $data['lampiran_bukti'] = $fileName;
+            }
+            
+            $pengaduan->update($data);
             return redirect()->route('pengaduan.index')
                 ->with('success', 'Pengaduan berhasil diperbarui.');
         } catch (\Exception $e) {
@@ -146,6 +175,12 @@ class PengaduanController extends Controller
     {
         try {
             $pengaduan = Pengaduan::findOrFail($id);
+            
+            // Hapus file lampiran jika ada
+            if ($pengaduan->lampiran_bukti && file_exists(public_path('lampiran_bukti/' . $pengaduan->lampiran_bukti))) {
+                unlink(public_path('lampiran_bukti/' . $pengaduan->lampiran_bukti));
+            }
+            
             $pengaduan->delete();
             return redirect()->route('pengaduan.index')
                 ->with('success', 'Pengaduan berhasil dihapus.');
