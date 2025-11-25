@@ -13,29 +13,8 @@ class WargaController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Warga::query();
-
-        // Search functionality
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function($q) use ($search) {
-                $q->where('nama', 'like', '%' . $search . '%')
-                  ->orWhere('nik', 'like', '%' . $search . '%')
-                  ->orWhere('email', 'like', '%' . $search . '%')
-                  ->orWhere('alamat', 'like', '%' . $search . '%')
-                  ->orWhere('no_telepon', 'like', '%' . $search . '%');
-            });
-        }
-
-        // Filter by jenis kelamin
-        if ($request->filled('jenis_kelamin')) {
-            $query->where('jenis_kelamin', $request->jenis_kelamin);
-        }
-
-        // Get pagination from request or default to 10
-        $perPage = $request->get('per_page', 10);
-        
-        $wargas = $query->latest()->paginate($perPage)->withQueryString();
+        // Get all warga for DataTables (client-side processing)
+        $wargas = Warga::latest()->get();
 
         return view('warga.index', compact('wargas'));
     }
