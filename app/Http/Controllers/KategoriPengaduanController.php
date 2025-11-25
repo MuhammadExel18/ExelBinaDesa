@@ -13,7 +13,7 @@ class KategoriPengaduanController extends Controller
      */
     public function index()
     {
-        $kategoris = KategoriPengaduan::latest()->paginate(10);
+        $kategoris = KategoriPengaduan::latest()->get();
         return view('kategori-pengaduan.index', compact('kategoris'));
     }
 

@@ -18,7 +18,7 @@ class PengaduanController extends Controller
     {
         $pengaduans = Pengaduan::with(['warga', 'kategoriPengaduan'])
             ->latest()
-            ->paginate(10);
+            ->get();
         return view('pengaduan.index', compact('pengaduans'));
     }
 
