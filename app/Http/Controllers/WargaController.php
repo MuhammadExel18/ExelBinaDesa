@@ -11,9 +11,32 @@ class WargaController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $wargas = Warga::latest()->paginate(10);
+        $query = Warga::query();
+
+        // Search functionality
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('nama', 'like', '%' . $search . '%')
+                  ->orWhere('nik', 'like', '%' . $search . '%')
+                  ->orWhere('email', 'like', '%' . $search . '%')
+                  ->orWhere('alamat', 'like', '%' . $search . '%')
+                  ->orWhere('no_telepon', 'like', '%' . $search . '%');
+            });
+        }
+
+        // Filter by jenis kelamin
+        if ($request->filled('jenis_kelamin')) {
+            $query->where('jenis_kelamin', $request->jenis_kelamin);
+        }
+
+        // Get pagination from request or default to 10
+        $perPage = $request->get('per_page', 10);
+        
+        $wargas = $query->latest()->paginate($perPage)->withQueryString();
+
         return view('warga.index', compact('wargas'));
     }
 
