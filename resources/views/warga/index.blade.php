@@ -68,7 +68,7 @@
 @push('scripts')
 <script>
     $(document).ready(function() {
-        $('#tableWarga').DataTable({
+        var table = $('#tableWarga').DataTable({
             "responsive": true,
             "lengthChange": true,
             "autoWidth": false,
@@ -85,6 +85,24 @@
                     "searchable": false
                 }
             ]
+        });
+        
+        // Filter berdasarkan Jenis Kelamin
+        $('#filterJenisKelamin').on('change', function() {
+            var filterValue = $(this).val();
+            if (filterValue === '') {
+                // Tampilkan semua
+                table.column(6).search('').draw();
+            } else {
+                // Filter berdasarkan jenis kelamin
+                table.column(6).search('^' + filterValue + '$', true, false).draw();
+            }
+        });
+        
+        // Reset Filter
+        $('#btnResetFilter').on('click', function() {
+            $('#filterJenisKelamin').val('');
+            table.search('').columns().search('').draw();
         });
     });
 </script>
