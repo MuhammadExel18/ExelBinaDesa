@@ -18,6 +18,28 @@
         </div>
     </div>
     
+    <!-- Filter Section -->
+    <div class="card-body border-bottom">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label for="filterJenisKelamin">Filter Jenis Kelamin</label>
+                    <select class="form-control" id="filterJenisKelamin">
+                        <option value="">Semua</option>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                        <option value="-">Lainnya</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="button" class="btn btn-secondary" id="btnResetFilter">
+                    <i class="fas fa-redo"></i> Reset Filter
+                </button>
+            </div>
+        </div>
+    </div>
+    
     <div class="card-body">
         <table id="tableWarga" class="table table-bordered table-striped table-hover">
             <thead>
