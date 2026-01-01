@@ -68,6 +68,18 @@
                             <p>Pengaduan</p>
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a href="{{ route('tindak-lanjut.index') }}" class="nav-link {{ request()->routeIs('tindak-lanjut.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-tasks"></i>
+                            <p>Tindak Lanjut</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('penilaian-layanan.index') }}" class="nav-link {{ request()->routeIs('penilaian-layanan.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-star"></i>
+                            <p>Penilaian Layanan</p>
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </div>

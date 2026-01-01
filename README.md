@@ -1,10 +1,10 @@
 # ExelBinaDesa - Panel Admin CRUD Pengaduan Bina Desa
 
-Aplikasi web panel admin untuk manajemen data warga, kategori pengaduan, dan pengaduan menggunakan Laravel dan AdminLTE.
+Aplikasi web panel admin untuk manajemen data warga, kategori pengaduan, pengaduan, tindak lanjut, dan penilaian layanan menggunakan Laravel dan AdminLTE.
 
 ## 📋 Deskripsi Project
 
-ExelBinaDesa adalah sistem informasi berbasis web yang dibangun dengan Laravel Framework untuk mengelola data warga dan pengaduan di lingkungan bina desa. Aplikasi ini menyediakan antarmuka admin yang user-friendly untuk melakukan operasi CRUD (Create, Read, Update, Delete) pada data warga, kategori pengaduan, dan pengaduan.
+ExelBinaDesa adalah sistem informasi berbasis web yang dibangun dengan Laravel Framework untuk mengelola data warga dan pengaduan di lingkungan bina desa. Aplikasi ini menyediakan antarmuka admin yang user-friendly untuk melakukan operasi CRUD (Create, Read, Update, Delete) pada data warga, kategori pengaduan, pengaduan, tindak lanjut, dan penilaian layanan.
 
 ## 🎨 Template Admin Panel
 
@@ -64,13 +64,47 @@ Aplikasi ini menggunakan template **AdminLTE 3.2** sebagai basis antarmuka admin
 - ✅ **Sorting**: Default sorting berdasarkan tanggal terbaru
 - ✅ **Pagination**: Pagination dengan DataTables
 
-### 4. Dashboard
-- ✅ Statistik total warga, kategori, dan pengaduan
-- ✅ Card informasi pengaduan baru
-- ✅ Daftar 5 pengaduan terbaru
-- ✅ Quick links ke setiap modul
+### 4. CRUD Tindak Lanjut
+- ✅ **Create**: Tambah tindak lanjut untuk pengaduan
+- ✅ **Read**: Lihat daftar dan detail tindak lanjut
+- ✅ **Update**: Edit tindak lanjut yang sudah ada
+- ✅ **Delete**: Hapus tindak lanjut dengan konfirmasi
+- ✅ **Relasi**: Terhubung dengan data pengaduan
+- ✅ **Search**: Pencarian real-time di semua kolom
+- ✅ **Filter**: Filter berdasarkan status pengaduan (Baru/Proses/Selesai/Ditolak)
+- ✅ **Sorting**: Default sorting berdasarkan tanggal terbaru
+- ✅ **Pagination**: Pagination dengan DataTables
 
-### 5. Fitur Umum
+### 5. CRUD Penilaian Layanan
+- ✅ **Create**: Tambah penilaian layanan untuk pengaduan
+- ✅ **Read**: Lihat daftar dan detail penilaian
+- ✅ **Update**: Edit penilaian yang sudah ada
+- ✅ **Delete**: Hapus penilaian dengan konfirmasi
+- ✅ **Relasi**: Terhubung dengan data pengaduan
+- ✅ **Rating System**: Sistem rating 1-5 bintang dengan visualisasi bintang
+- ✅ **Search**: Pencarian real-time di semua kolom
+- ✅ **Filter**: Filter berdasarkan rating (1-5 bintang)
+- ✅ **Sorting**: Default sorting berdasarkan tanggal terbaru
+- ✅ **Pagination**: Pagination dengan DataTables
+
+### 6. Dashboard
+- ✅ **Statistik Lengkap**: Total warga, kategori, pengaduan, tindak lanjut, dan penilaian
+- ✅ **Widget Informasi**: 
+  - Total Warga
+  - Kategori Pengaduan
+  - Total Pengaduan
+  - Pengaduan Baru
+  - Total Tindak Lanjut
+  - Total Penilaian
+  - Rata-rata Rating
+  - Pengaduan Selesai
+- ✅ **Tabel Data Terbaru**: 
+  - 5 Pengaduan Terbaru
+  - 5 Tindak Lanjut Terbaru
+  - 5 Penilaian Layanan Terbaru
+- ✅ **Quick Links**: Link cepat ke setiap modul
+
+### 7. Fitur Umum
 - ✅ **Validation**: Validasi lengkap dengan pesan error Bahasa Indonesia
 - ✅ **Flash Messages**: Notifikasi success/error untuk setiap aksi
 - ✅ **Form Repopulate**: Form otomatis diisi ulang saat validation error
@@ -108,6 +142,21 @@ Aplikasi ini menggunakan template **AdminLTE 3.2** sebagai basis antarmuka admin
 - `deskripsi` (Text, Required)
 - `status` (Enum: Baru/Proses/Selesai/Ditolak, Required, Default: Baru)
 - `lampiran_bukti` (String, Nullable) - Nama file yang diupload
+- `created_at`, `updated_at` (Timestamps)
+
+### Tabel `tindak_lanjuts`
+- `tindak_id` (Primary Key, Auto Increment)
+- `pengaduan_id` (Foreign Key ke pengaduans, Cascade Delete)
+- `petugas` (String, Required)
+- `aksi` (String, Required)
+- `catatan` (Text, Nullable)
+- `created_at`, `updated_at` (Timestamps)
+
+### Tabel `penilaian_layanans`
+- `penilaian_id` (Primary Key, Auto Increment)
+- `pengaduan_id` (Foreign Key ke pengaduans, Cascade Delete)
+- `rating` (Integer, Required, Min: 1, Max: 5)
+- `komentar` (Text, Nullable)
 - `created_at`, `updated_at` (Timestamps)
 
 ## 🚀 Instalasi dan Setup
@@ -189,6 +238,24 @@ Aplikasi akan berjalan di `http://localhost:8000`
 - `PUT /pengaduan/{id}` - Update pengaduan
 - `DELETE /pengaduan/{id}` - Hapus pengaduan
 
+### Tindak Lanjut
+- `GET /tindak-lanjut` - Daftar tindak lanjut
+- `GET /tindak-lanjut/create` - Form tambah tindak lanjut
+- `POST /tindak-lanjut` - Simpan tindak lanjut baru
+- `GET /tindak-lanjut/{id}` - Detail tindak lanjut
+- `GET /tindak-lanjut/{id}/edit` - Form edit tindak lanjut
+- `PUT /tindak-lanjut/{id}` - Update tindak lanjut
+- `DELETE /tindak-lanjut/{id}` - Hapus tindak lanjut
+
+### Penilaian Layanan
+- `GET /penilaian-layanan` - Daftar penilaian layanan
+- `GET /penilaian-layanan/create` - Form tambah penilaian
+- `POST /penilaian-layanan` - Simpan penilaian baru
+- `GET /penilaian-layanan/{id}` - Detail penilaian
+- `GET /penilaian-layanan/{id}/edit` - Form edit penilaian
+- `PUT /penilaian-layanan/{id}` - Update penilaian
+- `DELETE /penilaian-layanan/{id}` - Hapus penilaian
+
 ## 🎯 Fitur DataTables
 
 Semua tabel di aplikasi menggunakan [DataTables.net](https://datatables.net/) untuk pengalaman pengguna yang lebih baik:
@@ -196,7 +263,14 @@ Semua tabel di aplikasi menggunakan [DataTables.net](https://datatables.net/) un
 - **Instant Search**: Pencarian real-time tanpa reload halaman
 - **Multi-column Sorting**: Sort berdasarkan beberapa kolom sekaligus
 - **Advanced Pagination**: Opsi jumlah data per halaman
-- **Column Filtering**: Filter per kolom (khusus untuk jenis kelamin, prioritas, status)
+- **Column Filtering**: Filter per kolom dengan custom filter:
+  - Warga: Filter berdasarkan jenis kelamin (Laki-laki/Perempuan)
+  - Kategori Pengaduan: Filter berdasarkan prioritas (Tinggi/Sedang/Rendah)
+  - Pengaduan: Filter berdasarkan status (Baru/Proses/Selesai/Ditolak)
+  - Tindak Lanjut: Filter berdasarkan status pengaduan (Baru/Proses/Selesai/Ditolak)
+  - Penilaian Layanan: Filter berdasarkan rating (1-5 bintang)
+- **Custom Filter Functions**: Menggunakan DataTables custom search untuk filter yang lebih akurat
+- **Reset Filter**: Tombol reset untuk mengembalikan semua data
 - **Responsive**: Otomatis menyesuaikan dengan ukuran layar
 - **Bahasa Indonesia**: Interface lengkap dalam Bahasa Indonesia
 

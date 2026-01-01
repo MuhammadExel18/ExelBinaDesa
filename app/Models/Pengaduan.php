@@ -30,4 +30,14 @@ class Pengaduan extends Model
     {
         return $this->belongsTo(KategoriPengaduan::class, 'kategori_id', 'kategori_id');
     }
+
+    public function tindakLanjuts()
+    {
+        return $this->hasMany(TindakLanjut::class, 'pengaduan_id', 'pengaduan_id');
+    }
+
+    public function penilaianLayanan()
+    {
+        return $this->hasOne(PenilaianLayanan::class, 'pengaduan_id', 'pengaduan_id');
+    }
 }
